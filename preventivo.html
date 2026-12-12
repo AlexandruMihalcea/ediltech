@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preventivo finestre in PVC online, IVA inclusa — EdilTech</title>
+  <meta name="description" content="Calcola in un minuto il preventivo indicativo delle tue finestre in PVC: inserisci altezza, larghezza e quantità e vedi il totale IVA inclusa.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#2e8a1c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EdilTech">
+  <meta property="og:image" content="og-image.jpg">
+  <meta property="og:locale" content="it_IT">
+  <link rel="preload" href="assets/fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts.css?v=202611250442">
+  <link rel="stylesheet" href="assets/style.css?v=202611250442">
+  <style>.btn.disabled { opacity: .5; pointer-events: none; }</style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <span class="eyebrow">Preventivo online</span>
+        <h1>Il prezzo delle tue finestre, IVA inclusa.</h1>
+        <p class="lead">Inserisci le misure di ogni finestra in centimetri. Il totale è quello che paghi davvero, IVA compresa, e puoi scaricarlo in PDF.</p>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap calc">
+        <form class="calc-panel" onsubmit="return false" novalidate>
+          <div class="preview" aria-live="polite">
+            <div class="preview-head"><strong id="pv-title">Finestra 1</strong><span id="pv-sub"></span></div>
+            <svg id="pv-svg" viewBox="0 0 440 272" role="img" aria-label="Anteprima della finestra in scala"></svg>
+          </div>
+          <fieldset class="colors">
+            <legend>Colore del profilo</legend>
+            <div id="colors" class="color-list"></div>
+          </fieldset>
+          <div id="rows"></div>
+          <button type="button" class="btn btn-ghost btn-sm add-row" id="add-row">+ Aggiungi un'altra finestra</button>
+        </form>
+
+        <aside class="calc-result" aria-live="polite">
+          <h3>Il tuo preventivo indicativo</h3>
+          <div class="calc-line"><span>Finestre</span><span id="out-pezzi">0</span></div>
+          <div class="calc-line"><span>Superficie totale</span><span id="out-mq">0 m²</span></div>
+          <div class="calc-line"><span>Imponibile</span><span id="out-imponibile">€ 0,00</span></div>
+          <div class="calc-line"><span id="rate-label">IVA</span><span id="out-iva">€ 0,00</span></div>
+          <div class="calc-line" id="line-colore" hidden><span id="lbl-colore">Colore</span><span id="out-colore">€ 0,00</span></div>
+          <div class="calc-total">
+            <small>Totale IVA inclusa</small>
+            <strong id="out-totale">€ 0,00</strong>
+          </div>
+          <p class="calc-note">Stima indicativa per finestre in PVC con vetrocamera e apertura anta ribalta. I prezzi possono variare leggermente in base al modello scelto (profilo, apertura, vetro e colore). Il prezzo definitivo viene confermato dopo il sopralluogo gratuito.</p>
+          <div class="calc-actions">
+            <button type="button" class="btn btn-light" id="download-pdf">Scarica il preventivo (PDF)</button>
+            <a class="btn btn-light" id="send-wa" href="#" target="_blank" rel="noopener" hidden>Invia su WhatsApp</a>
+            <a class="btn btn-light" id="send-mail" href="contatti.html">Richiedi sopralluogo</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <template id="row-template">
+    <div class="calc-row">
+      <div class="row-label"><span class="row-num">Finestra</span><em class="row-mq"></em></div>
+      <div class="ante-toggle" role="radiogroup" aria-label="Tipo di apertura">
+        <label><input type="radio" value="1"><span>1 anta</span></label>
+        <label><input type="radio" value="2" checked><span>2 ante</span></label>
+      </div>
+      <div class="field"><label>Altezza (cm)</label><input name="altezza" type="number" inputmode="decimal" min="1" max="400" step="0.5" placeholder="es. 140" required></div>
+      <div class="field"><label>Larghezza (cm)</label><input name="larghezza" type="number" inputmode="decimal" min="1" max="400" step="0.5" placeholder="es. 120" required></div>
+      <div class="field qty"><label>Quantità</label><input name="quantita" type="number" inputmode="numeric" min="1" max="99" step="1" required></div>
+      <button type="button" class="remove-row" aria-label="Rimuovi finestra">×</button>
+      <p class="row-warn" role="alert" hidden></p>
+    </div>
+  </template>
+
+  <div id="site-footer"></div>
+  <script src="assets/main.js?v=202611250442"></script>
+  <script src="assets/preventivo.js?v=202611250442"></script>
+</body>
+</html>
