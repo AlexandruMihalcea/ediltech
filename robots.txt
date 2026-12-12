@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alexandrumihalcea.github.io/ediltech/sitemap.xml
